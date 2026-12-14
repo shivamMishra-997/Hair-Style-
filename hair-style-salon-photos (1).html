@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hair Style — Unisex Salon</title>
+<meta name="claude:search" content="A one-page website for a unisex salon called Hair Style, with services, a staggered lookbook gallery and a booking form. Beige, dark grey and gold, with sample salon photos and a floating left sidebar menu.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9dfcc;--soft:#f3ecdf;--ink:#2b2a2c;--gold:#a8843f;color-scheme:light}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:500;line-height:1.05}
+h1{font-size:clamp(3.6rem,13vw,10rem);font-weight:500;letter-spacing:-.035em}
+h2{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:500;letter-spacing:-.02em;margin-bottom:24px}
+a{color:inherit}
+section{position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px clamp(22px,7vw,100px) 90px calc(clamp(22px,6vw,80px) + 90px)}
+.back{position:absolute;z-index:-1;right:0;top:0;height:100%;width:65%;object-fit:cover;opacity:.7;filter:sepia(.35);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 80% 62% at 68% 50%,#000 30%,transparent 90%);mask-image:radial-gradient(ellipse 80% 62% at 68% 50%,#000 30%,transparent 90%)}
+p{max-width:52ch}
+.btn{display:inline-block;margin-top:30px;padding:14px 30px;border:0;border-radius:40px;background:var(--ink);color:var(--bg);font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background .4s,transform .4s}
+.btn:hover{background:var(--gold);transform:translateY(-3px)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+nav{position:fixed;z-index:20;left:12px;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:76px;padding:86px 0 16px;border-radius:38px;overflow:hidden auto;background:var(--bg);border:1px solid #a8843f66;box-shadow:0 10px 30px #2b2a2c1a;transition:width .55s cubic-bezier(.7,0,.2,1),transform .55s cubic-bezier(.7,0,.2,1),border-radius .55s}
+nav a{display:flex;align-items:center;gap:14px;height:46px;width:46px;margin:0 0 12px 14px;padding-left:12px;border-radius:30px;color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap;position:relative;transition:width .5s,background .3s,color .3s,border-radius .3s}
+nav .nav-logo{position:absolute;top:14px;left:10px;width:56px;height:56px;margin:0;padding:0;border-radius:50px;overflow:hidden}
+nav .nav-logo img{display:block;width:100%;height:100%;;border-radius:50px}
+nav svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav span{opacity:0;transform:translateX(-16px);transition:.4s}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--ink);color:var(--bg)}
+nav.open{width:250px;border-radius:30px}
+.open a{width:220px}
+.open .nav-logo{width:56px}
+.open span{opacity:1;transform:none;transition-delay:.15s}
+#burger{display:none;position:fixed;z-index:21;left:27px;top:calc(29px + env(safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;border:1px solid #a8843f66;background:var(--bg);box-shadow:0 4px 14px #2b2a2c1a;cursor:pointer}
+#burger i{display:block;width:20px;height:2px;margin:4px auto;background:var(--ink);transition:.4s}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#burger[aria-expanded=true] i:nth-child(2){opacity:0}
+#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#home h1 em{display:block;font-style:normal;color:var(--gold);margin-left:.6em}
+#home p{margin-top:26px}
+.float{animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+ul{list-style:none;max-width:720px}
+li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:22px 0;border-bottom:1px solid #a8843f66;transition:padding .4s}
+li:hover{padding-left:14px}
+li h3{font-size:1.3rem}
+.book{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,3vw,36px);margin-top:20px}
+figure{grid-column:span 4;align-self:start}
+figure:nth-child(1){grid-column:span 5}
+figure:nth-child(2){grid-column:span 3;margin-top:110px}
+figure:nth-child(3){margin-top:40px}
+figure:nth-child(4){grid-column:2/span 3;margin-top:-20px}
+figure:nth-child(5){grid-column:span 5;margin-top:60px}
+figure:nth-child(6){grid-column:span 3;margin-top:-10px}
+figure button{display:block;width:100%;border:0;background:none;cursor:pointer;overflow:hidden;border-radius:200px 200px 6px 6px}
+figure:nth-child(even) button{border-radius:6px}
+figure img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+figure button:hover img{transform:scale(1.04)}
+figcaption{font:500 1.05rem Outfit,sans-serif;margin-top:10px}
+form{display:grid;gap:12px;max-width:440px;margin-top:30px}
+input,select,textarea{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--soft);border:1px solid #a8843f66;border-radius:14px;padding:13px 16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+form .btn{margin:0;justify-self:start}
+footer{padding:30px 22px 30px 110px;font-size:14px}
+#box{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#141315ee;color:#f3ecdf;opacity:0;visibility:hidden;transition:.45s}
+#box.show{opacity:1;visibility:visible}
+#box img{max-width:86vw;max-height:74vh;border-radius:8px;transform:scale(.94);transition:transform .5s}
+#box.show img{transform:none}
+#box button{font:inherit;background:none;border:1px solid #d9bc7a;color:#f3ecdf;border-radius:30px;padding:8px 20px;margin:6px;cursor:pointer}
+@media(max-width:760px){
+#burger{display:block}
+nav::before{display:none}
+nav{width:250px;border-radius:30px;transform:translateX(-115%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility .55s}
+nav.open{transform:none;visibility:visible}
+nav{padding-top:140px}
+nav .nav-logo{top:72px}
+section,footer{padding-left:22px;padding-right:22px}
+.back{width:100%;opacity:.3}
+li{grid-template-columns:1fr;gap:6px}
+.book{grid-template-columns:1fr 1fr}
+.book figure:nth-child(n){grid-column:auto;margin:0}
+.book figure:nth-child(even){margin-top:50px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav id="nav">
+<a href="#home" class="nav-logo" aria-label="Hair Style home"><img src="Golden%20Flowing%20Hair%20Profile%20Logo.png" alt="Golden Flowing Hair"></a>
+<a href="#home" class="on" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3zM9 21v-6h6v6"/></svg><span>Home</span></a>
+<a href="#about" aria-label="About Us"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg><span>About Us</span></a>
+<a href="#services" aria-label="Services"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 11M8 16L20 5"/></svg><span>Services</span></a>
+<a href="#gallery" aria-label="Gallery"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 17l6-6 5 5 3-3 4 4"/></svg><span>Gallery</span></a>
+<a href="#contact" aria-label="Contact Us"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span>Contact Us</span></a>
+</nav>
+
+<main>
+<section id="home">
+<img class="back float" data-art="9" alt="">
+<h1 class="rv">Hair<em>Style</em></h1>
+<p class="rv">A unisex salon where every cut is shaped like a small work of art, around your face, your texture and the way you live.</p>
+<div class="rv"><a class="btn" href="#contact">Book a visit</a></div>
+</section>
+<section id="about">
+<img class="back" data-art="6" alt="">
+<h2 class="rv">About us</h2>
+<p class="rv">We treat hair as a material that moves, catches light and holds a shape. Our chairs are open to everyone, and each visit starts with a conversation before the scissors come out.</p>
+<p class="rv" style="margin-top:18px">Clean lines when you want calm. Something dreamlike when you want to be noticed.</p>
+</section>
+<section id="services">
+<img class="back" data-art="7" alt="">
+<h2 class="rv">Services</h2>
+<ul>
+<li class="rv"><h3>Cut and styling</h3><p>Precision cuts, fades, layers and blow-dry finishes.</p></li>
+<li class="rv"><h3>Colour</h3><p>Global colour, highlights, balayage and root touch-ups.</p></li>
+<li class="rv"><h3>Beard grooming</h3><p>Shape, trim and hot-towel shave.</p></li>
+<li class="rv"><h3>Hair spa</h3><p>Deep conditioning, scalp care and smoothing treatments.</p></li>
+<li class="rv"><h3>Occasion styling</h3><p>Bridal, groom and party looks, planned with a trial.</p></li>
+</ul>
+</section>
+<section id="gallery">
+<h2 class="rv">The lookbook</h2>
+<div class="book" id="book"></div>
+</section>
+<section id="contact">
+<img class="back" data-art="8" alt="">
+<h2 class="rv">Contact us</h2>
+<p class="rv">Your street address, city<br>+91 98632 42498<br>Open daily, 10 am to 8 pm</p>
+<form id="form" class="rv">
+<input name="n" placeholder="Your name" aria-label="Your name" required>
+<select name="s" aria-label="Service"><option>Cut and styling</option><option>Colour</option><option>Beard grooming</option><option>Hair spa</option><option>Occasion styling</option></select>
+<textarea name="m" rows="3" placeholder="Preferred day and time" aria-label="Preferred day and time"></textarea>
+<button class="btn">Prepare WhatsApp message</button>
+<a id="send" target="_blank" rel="noopener" hidden>Send your request on WhatsApp</a>
+</form>
+</section>
+</main>
+<footer>© 2026 Hair Style Unisex Salon</footer>
+<div id="box" role="dialog" aria-modal="true" aria-label="Lookbook image">
+<img id="big" alt=""><h3 id="cap" style="margin:14px"></h3>
+<div><button data-go="-1">Previous</button><button data-go="0">Close</button><button data-go="1">Next</button></div>
+</div>
+
+<script>
+const PHONE='919863242498'; // your WhatsApp number
+// Sample photos (Shopify Burst). Replace any link with your own.
+const PHOTOS=[
+ 'https://burst.shopifycdn.com/photos/confident-young-woman.jpg?width=1200&format=pjpg', // Gallery 1
+ 'https://burst.shopifycdn.com/photos/profile-of-a-man-with-beard-and-styled-hair.jpg?width=1200&format=pjpg', // Gallery 2
+ 'https://burst.shopifycdn.com/photos/hair-in-messy-bun.jpg?width=1200&format=pjpg', // Gallery 3
+ 'https://burst.shopifycdn.com/photos/profile-of-women-with-short-black-hair.jpg?width=1200&format=pjpg', // Gallery 4
+ 'https://burst.shopifycdn.com/photos/portrait-of-a-man-with-a-full-beard-looking-left.jpg?width=1200&format=pjpg', // Gallery 5
+ 'https://burst.shopifycdn.com/photos/smiling-brunette-woman.jpg?width=1200&format=pjpg', // Gallery 6
+ 'https://burst.shopifycdn.com/photos/quaint-barbershop-with-eclectic-decor.jpg?width=1200&format=pjpg', // About
+ 'https://burst.shopifycdn.com/photos/hair-scissors-and-tools.jpg?width=1200&format=pjpg', // Services
+ 'https://burst.shopifycdn.com/photos/wooden-combs-on-a-beige-background.jpg?width=1200&format=pjpg', // Contact
+ 'https://images.pexels.com/photos/35844834/pexels-photo-35844834.png', // Home
+];
+const art=n=>PHOTOS[n];
+const looks=['Signature finish','Styled top and beard','Messy bun','Short black crop','Full beard','Glossy brunette'];
+document.querySelectorAll('[data-art]').forEach(i=>i.src=art(+i.dataset.art));
+book.innerHTML=looks.map((t,i)=>`<figure class="rv"><button data-i="${i}"><img src="${art(i)}" alt="${t} hairstyle"></button><figcaption>${t}</figcaption></figure>`).join('');
+const links=[...nav.querySelectorAll('a')];
+const menu=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>menu(!nav.classList.contains('open'));
+// Large screens: no hamburger, the rail opens on hover or keyboard focus.
+const wide=matchMedia('(min-width:761px)');
+nav.addEventListener('pointerenter',e=>{if(wide.matches&&e.pointerType==='mouse')menu(true)});
+nav.addEventListener('pointerleave',()=>{if(wide.matches)menu(false)});
+nav.addEventListener('focusin',e=>{if(wide.matches&&e.target.matches(':focus-visible'))menu(true)});
+nav.addEventListener('focusout',e=>{if(wide.matches&&!nav.contains(e.relatedTarget))menu(false)});
+wide.addEventListener('change',()=>menu(false));
+document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target)&&!burger.contains(e.target))menu(false)});
+links.forEach(a=>a.addEventListener('click',()=>{if(!wide.matches)menu(false)}));
+const spy=()=>{let cur='home';document.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.id});if(innerHeight+scrollY>=document.body.scrollHeight-4)cur='contact';links.forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))};
+addEventListener('scroll',spy,{passive:true});spy();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+let now=0,last;
+const show=i=>{now=(i+6)%6;big.src=art(now);cap.textContent=looks[now];box.classList.add('show')};
+const shut=()=>{box.classList.remove('show');last&&last.focus({preventScroll:true})};
+book.onclick=e=>{const b=e.target.closest('button');if(b){last=b;show(+b.dataset.i);setTimeout(()=>box.querySelector('[data-go="0"]').focus(),60)}};
+box.onclick=e=>{const g=e.target.dataset.go;if(g==='0'||e.target===box)shut();else if(g)show(now+ +g)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);shut()}if(box.classList.contains('show')){if(e.key==='ArrowRight')show(now+1);if(e.key==='ArrowLeft')show(now-1)}});
+form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);send.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(`Hi Hair Style, I’m ${f.get('n')}. I’d like to book ${f.get('s')}. ${f.get('m')}`)}`;send.hidden=false};
+</script>
+</body>
+</html>
